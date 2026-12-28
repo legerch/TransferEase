@@ -1,7 +1,7 @@
 #ifndef TEASE_TRANSFERMANAGER_H
 #define TEASE_TRANSFERMANAGER_H
 
-#include "transferease_global.h"
+#include "transferease/transferease_global.h"
 #include "net/request.h"
 #include "tools/enumflag.h"
 

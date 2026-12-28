@@ -4,29 +4,34 @@
  * - https://learn.microsoft.com/en-us/windows/win32/menurc/versioninfo-resource
  *
  * Based on project template repository: https://github.com/legerch/projects-template
- * Template file version: 2025-08-04 
+ * Template file version: 2026-12-03
  */
 
 #include <windows.h>
+#pragma code_page(65001)                    /* File in UTF-8 encoding */
 
-#define IS_LIBRARY  1
+#define IS_LIBRARY  @PRJ_IS_LIBRARY@        /* Set by CMake: 1 for library, 0 for application */
+
+#if !defined(PRJ_FILE_NAME)                 /* Set by CMake: real binary file name (via "target_compile_definitions()") */
+#   error PRJ_FILE_NAME must be defined by CMake, see "Metadata related" section in CMakeLists.txt
+#endif
 
 /*****************************/
 /* Manage configuration      */
 /*****************************/
 
-#if defined(DEBUG)
+#if defined(_DEBUG)     /* Defined by CMake for RC compiler on debug builds (MSVC only) */
 #   define FLAG_BUILD   VS_FF_DEBUG
 #else
 #   define FLAG_BUILD   0x0L
 #endif
 
 #if IS_LIBRARY
-#   define FILE_ID  VFT_DLL
-#   define FILE_EXT ".dll"
+#   define FILE_ID          VFT_DLL
+#   define FILE_DESCRIPTION "@PROJECT_DESCRIPTION@"
 #else
-#   define FILE_ID  VFT_APP
-#   define FILE_EXT ".exe"
+#   define FILE_ID          VFT_APP
+#   define FILE_DESCRIPTION "@PRJ_READABLE_NAME@"     /* Displayed by Windows as program name (task manager, taskbar, etc...) */
 #endif
 
 /*****************************/
@@ -51,14 +56,14 @@ BEGIN
         BLOCK "040904b0"
         BEGIN
             VALUE "CompanyName",        "@PRJ_COMPANY_NAME@"
-            VALUE "FileDescription",    "@PROJECT_DESCRIPTION@"
+            VALUE "FileDescription",    FILE_DESCRIPTION
             VALUE "FileVersion",        "@PROJECT_VERSION@"
             VALUE "ProductName",        "@PRJ_READABLE_NAME@"
             VALUE "InternalName",       "@PROJECT_NAME@"
             VALUE "ProductVersion",     "@PROJECT_VERSION@"
-            VALUE "OriginalFilename",   "@PROJECT_NAME@" FILE_EXT
+            VALUE "OriginalFilename",   PRJ_FILE_NAME
             VALUE "LegalCopyright",     "@PRJ_COPYRIGHT@"
-            VALUE "Comments",           "@PROJECT_HOMEPAGE_URL@"
+            VALUE "Comments",           "@PROJECT_DESCRIPTION@ (@PROJECT_HOMEPAGE_URL@)"
         END
     END
     BLOCK "VarFileInfo"
