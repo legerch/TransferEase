@@ -1,6 +1,9 @@
 #include "gtest/gtest.h"
 
-#include "testshelper.h"
+#include "helpers/testsrsc.h"
+#include "transferease/net/bytesarray.h"
+
+using BytesArray = tease::BytesArray;
 
 /*****************************/
 /* Tests - Simple methods    */
@@ -152,8 +155,8 @@ INSTANTIATE_TEST_SUITE_P(
 
 TEST(BytesArrayTest, importExport)
 {
-    const std::string pathSampleIn = TestsHelper::getPathExternalRsc("samples/input/jaguar.bmp");
-    const std::string pathSampleOut = TestsHelper::getPathExternalRsc("samples/output/jaguar.bmp");
+    const std::string pathSampleIn = TestsRsc::getPathExternalRsc("samples/input/jaguar.bmp");
+    const std::string pathSampleOut = TestsRsc::getPathExternalRsc("samples/output/jaguar.bmp");
 
     BytesArray baOriginal, baReloaded;
 

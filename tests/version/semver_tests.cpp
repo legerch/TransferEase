@@ -1,6 +1,8 @@
 #include "gtest/gtest.h"
 
-#include "testshelper.h"
+#include "transferease/version/semver.h"
+
+using Semver = tease::Semver;
 
 TEST(Semver, getSemverPropertiesValid)
 {

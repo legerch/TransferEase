@@ -45,11 +45,11 @@ set(PROJECT_LINKING_LIB
 
 ## Set tests files
 set(PROJECT_HEADERS
-    testshelper.h
+    helpers/testsrsc.h
 )
 
 set(PROJECT_SOURCES
-    testshelper.cpp
+    helpers/testsrsc.cpp
 
     net/bytesarray_tests.cpp
     net/url_tests.cpp
@@ -113,7 +113,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 target_compile_definitions(${PROJECT_NAME} PRIVATE ${PROJECT_DEFS_PRIV})
 
 # Specify include directories
-target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})     # Allow to include "testshelper.h" from any test file
+target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})     # Allow to include "helpers/xxx.h" from any test file
 
 # Windows: copy needed DLLs (library, Qt, etc...) next to tests executable, otherwise it can't be started
 if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
