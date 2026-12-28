@@ -2,17 +2,21 @@
 .DS_Store
 
 # IDE Configuration
+.idea/
+.vs/
 .vscode/
-*.user
 *.code-workspace
+*.user
+CMakeUserPresets.json
 
 # Doc generation
 api-internal/
 api-public/
 
+# Tools cache/generated files
+.cache/
+compile_commands.json
+
 # Binaries
 build/
-
-# Auto generated files
-transferease_global.h
-metadata/windows/infos.rc
+out/
