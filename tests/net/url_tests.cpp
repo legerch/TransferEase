@@ -1,6 +1,8 @@
 #include "gtest/gtest.h"
 
-#include "testshelper.h"
+#include "transferease/net/url.h"
+
+using Url = tease::Url;
 
 /*****************************/
 /* Tests - Parse URL         */

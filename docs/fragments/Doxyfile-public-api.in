@@ -3,6 +3,10 @@
 # This file is used to generate public API documentation for "TransferEase"
 # project.
 # Please refer to "Doxyfile-common.in" file for more syntax details
+#
+# Based on project template repository: https://github.com/legerch/projects-template
+# Template file version: 2026-12-03
+#
 
 #---------------------------------------------------------------------------
 # Doxyfile fragments to include

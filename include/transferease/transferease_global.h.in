@@ -2,26 +2,29 @@
 #define TEASE_GLOBAL_H
 
 /*!
- * \file transferease_global.h
+ * \file
  *
  * \note
  * Based on <a href="https://github.com/legerch/projects-template">Projects template repository</a>.
- * Template file version: 2025-07-24
+ * Template file version: 2026-12-11
  */
 
 /**********************************
  * Library informations
  *********************************/
-#define TEASE_INFO_ID     "@PROJECT_NAME@"
-#define TEASE_INFO_NAME   "@PRJ_READABLE_NAME@"
+#define TEASE_INFO_ID             "@PROJECT_NAME@"
+#define TEASE_INFO_NAME           "@PRJ_READABLE_NAME@"
+#define TEASE_INFO_COMPANY_ID     "@PRJ_COMPANY_ID@"
+#define TEASE_INFO_COMPANY_NAME   "@PRJ_COMPANY_NAME@"
 
 /**********************************
  * Version management
  *********************************/
 
 /*!
- * \brief Use to perform compilation version comparaisons
+ * \brief Use to perform compilation version comparisons
  * \details
+ * Each version field must be in range [0, 255]. \n
  * For example:
  * \code{.cpp}
  * #if TEASE_VERSION >= TEASE_VERSION_ENCODE(1,0,0)
@@ -31,13 +34,20 @@
  * #endif
  * \endcode
  */
-#define TEASE_VERSION_ENCODE(major, minor, path)    ((major) * 10000 + (minor) * 100 + (patch))
+#define TEASE_VERSION_ENCODE(major, minor, patch)    (((major) << 16) | ((minor) << 8) | (patch))
 
 #define TEASE_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
 #define TEASE_VERSION_MINOR @PROJECT_VERSION_MINOR@
 #define TEASE_VERSION_PATCH @PROJECT_VERSION_PATCH@
 #define TEASE_VERSION       TEASE_VERSION_ENCODE(TEASE_VERSION_MAJOR, TEASE_VERSION_MINOR, TEASE_VERSION_PATCH)
 #define TEASE_VERSION_STR   "@PROJECT_VERSION@"
+
+/**********************************
+ * Operating system detection
+ *********************************/
+#if defined(__linux__) && !defined(__ANDROID__)
+#   define TEASE_OS_LINUX_ONLY    /**< Defined only on Linux desktop distributions (Ubuntu, Fedora, Arch, etc...), Android also defines "__linux__" */
+#endif
 
 /*!
  * \cond INTERNAL
@@ -46,25 +56,25 @@
 /**********************************
  * Library management
  *********************************/
-#ifdef __GNUC__
-#   if defined(TEASE_LIBRARY_BUILD)
-#       define TEASE_EXPORT __attribute__((visibility("default")))
-#   else
-#       define TEASE_EXPORT
-#   endif
-#else
+#cmakedefine TEASE_STATIC  /**< Defined by CMake when library is built as static library */
+
+#if defined(TEASE_STATIC)
+#   define TEASE_EXPORT
+#elif defined(_WIN32)   /* Windows (MSVC, MinGW, clang-cl): symbols must be explicitly exported/imported */
 #   if defined(TEASE_LIBRARY_BUILD)
 #       define TEASE_EXPORT __declspec(dllexport)
 #   else
 #       define TEASE_EXPORT __declspec(dllimport)
 #   endif
+#else                   /* Linux, macOS (GCC, Clang) */
+#   define TEASE_EXPORT __attribute__((visibility("default")))
 #endif
 
 /**********************************
  * Deprecations warnings
  *********************************/
 #define TEASE_DEPREC              [[deprecated]]          /**< Use to mark a method as deprecated. \n\code{.cpp}TEASE_DEPREC void myOldFct(); \endcode */
-#define TEASE_DEPREC_X(reason)    [[deprecated(reason)]] 	/**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}TEASE_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
+#define TEASE_DEPREC_X(reason)    [[deprecated(reason)]]  /**< Use to mark a method as deprecated and specify a reason. \n\code{.cpp}TEASE_DEPREC_X("Use myNewFct() instead") void myOldFunc(); \endcode */
 
 /**********************************
  * Custom macros used to detect custom
@@ -74,7 +84,7 @@
  * - GCC: https://gcc.gnu.org/onlinedocs/gcc-13.2.0/cpp/_005f_005fhas_005fbuiltin.html
  * - Clang: https://clang.llvm.org/docs/LanguageExtensions.html#has-builtin
  *********************************/
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__has_builtin)
 #   define TEASE_BUILTIN(x)  __has_builtin(x)
 #else
 #   define TEASE_BUILTIN(x)  0
